@@ -1,26 +1,23 @@
-````md
 # Git Cheat Sheet
 
 ## Настройка Git
 
 ### Проверить версию Git
+
 ```bash
 git --version
 ```
 
 ### Указать имя пользователя
+
 ```bash
-git config --global user.name "Александр"
+git config --global user.name "Ваше Имя"
 ```
 
 ### Указать email
-```bash
-git config --global user.email "alex@example.com"
-```
 
-### Просмотреть настройки
 ```bash
-git config --list
+git config --global user.email "email@example.com"
 ```
 
 ---
@@ -28,18 +25,15 @@ git config --list
 ## Создание репозитория
 
 ### Создать новый репозиторий
+
 ```bash
 git init
 ```
 
-### Клонировать существующий репозиторий
+### Клонировать репозиторий
+
 ```bash
 git clone https://github.com/user/repository.git
-```
-
-### Клонировать в указанную папку
-```bash
-git clone https://github.com/user/repository.git my-project
 ```
 
 ---
@@ -47,23 +41,21 @@ git clone https://github.com/user/repository.git my-project
 ## Работа с файлами
 
 ### Проверить состояние репозитория
+
 ```bash
 git status
 ```
 
-### Добавить файл в индекс
+### Добавить файл
+
 ```bash
 git add file.txt
 ```
 
 ### Добавить все изменения
+
 ```bash
 git add .
-```
-
-### Удалить файл из индекса
-```bash
-git restore --staged file.txt
 ```
 
 ---
@@ -71,131 +63,76 @@ git restore --staged file.txt
 ## Коммиты
 
 ### Создать коммит
-```bash
-git commit -m "Добавлен новый функционал"
-```
 
-### Добавить все изменения и закоммитить
 ```bash
-git commit -am "Исправлен баг"
+git commit -m "Описание изменений"
 ```
 
 ### Изменить последний коммит
+
 ```bash
 git commit --amend
 ```
 
 ---
 
-## История изменений
+## Ветки
 
-### Показать историю коммитов
-```bash
-git log
-```
+### Посмотреть список веток
 
-### Краткая история
-```bash
-git log --oneline
-```
-
-### История в виде графа
-```bash
-git log --oneline --graph --all
-```
-
-### Посмотреть изменения
-```bash
-git diff
-```
-
-### Посмотреть изменения подготовленных файлов
-```bash
-git diff --staged
-```
-
----
-
-## Ветки (Branches)
-
-### Список веток
 ```bash
 git branch
 ```
 
 ### Создать новую ветку
+
 ```bash
 git branch feature
 ```
 
-### Переключиться на ветку
-```bash
-git checkout feature
-```
-
-или
-
-```bash
-git switch feature
-```
-
-### Создать и сразу перейти в ветку
-```bash
-git checkout -b feature
-```
-
-или
+### Создать и переключиться
 
 ```bash
 git switch -c feature
 ```
 
+### Переключиться на существующую ветку
+
+```bash
+git switch main
+```
+
 ### Удалить ветку
+
 ```bash
 git branch -d feature
 ```
 
-### Принудительно удалить ветку
-```bash
-git branch -D feature
-```
-
 ---
 
-## Слияние веток
+## Слияние
 
-### Перейти в основную ветку
-```bash
-git checkout main
-```
+### Слить ветку feature в main
 
-### Выполнить слияние
 ```bash
+git switch main
 git merge feature
-```
-
-### Отменить конфликтное слияние
-```bash
-git merge --abort
 ```
 
 ---
 
 ## Работа с удалённым репозиторием
 
-### Добавить удалённый репозиторий
+### Добавить origin
+
 ```bash
 git remote add origin https://github.com/user/repository.git
 ```
 
-### Посмотреть удалённые репозитории
+### Посмотреть remote
+
 ```bash
 git remote -v
-```
-
-### Изменить URL удалённого репозитория
-```bash
-git remote set-url origin https://github.com/user/new-repository.git
 ```
 
 ---
@@ -203,152 +140,89 @@ git remote set-url origin https://github.com/user/new-repository.git
 ## Отправка изменений
 
 ### Первый push
+
 ```bash
 git push -u origin main
 ```
 
 ### Обычный push
+
 ```bash
 git push
-```
-
-### Отправить конкретную ветку
-```bash
-git push origin feature
 ```
 
 ---
 
 ## Получение изменений
 
-### Получить изменения без слияния
-```bash
-git fetch
-```
+### Получить изменения
 
-### Получить изменения и выполнить merge
 ```bash
 git pull
 ```
 
-### Получить изменения через rebase
+### Только скачать изменения
+
 ```bash
-git pull --rebase
+git fetch
 ```
 
 ---
 
 ## Отмена изменений
 
+### Убрать файл из staged
+
+```bash
+git restore --staged file.txt
+```
+
 ### Отменить изменения в файле
+
 ```bash
 git restore file.txt
 ```
 
-### Отменить все незакоммиченные изменения
-```bash
-git restore .
-```
+### Откатить последний коммит
 
-### Вернуться к предыдущему коммиту
 ```bash
 git reset --hard HEAD~1
 ```
 
-### Вернуться к определённому коммиту
+---
+
+## История
+
+### Краткая история
+
 ```bash
-git reset --hard <commit_hash>
+git log --oneline
+```
+
+### История в виде графа
+
+```bash
+git log --oneline --graph --all
+```
+
+### Посмотреть изменения
+
+```bash
+git diff
 ```
 
 ---
 
-## Теги
-
-### Создать тег
-```bash
-git tag v1.0
-```
-
-### Создать тег с описанием
-```bash
-git tag -a v1.0 -m "Первая версия"
-```
-
-### Отправить теги на сервер
-```bash
-git push origin --tags
-```
-
-### Список тегов
-```bash
-git tag
-```
-
----
-
-## Полезные команды
-
-### Посмотреть автора каждого изменения
-```bash
-git blame file.txt
-```
-
-### Найти коммит по строке
-```bash
-git log -S "текст"
-```
-
-### Посмотреть содержимое коммита
-```bash
-git show <commit_hash>
-```
-
-### Очистить неотслеживаемые файлы
-```bash
-git clean -fd
-```
-
----
-
-## Типичный рабочий цикл
+## Полезный рабочий цикл
 
 ```bash
 git pull
 
-git checkout -b feature
+git switch -c feature
 
 git add .
 
-git commit -m "Новая функциональность"
+git commit -m "Добавлена новая функциональность"
 
 git push origin feature
 ```
-
----
-
-## Полезная схема
-
-```text
-Рабочая директория
-        │
-        ▼
-    git add
-        │
-        ▼
-      Index
-        │
-        ▼
-   git commit
-        │
-        ▼
-  Локальный репозиторий
-        │
-        ▼
-    git push
-        │
-        ▼
-Удалённый репозиторий
-```
-````
-
-Для собеседований на Java Junior обычно достаточно уверенно знать примерно 20 команд из этой шпаргалки: `init`, `clone`, `status`, `add`, `commit`, `log`, `branch`, `switch`, `checkout`, `merge`, `fetch`, `pull`, `push`, `remote`, `reset`, `restore`, `stash`, `tag`, `diff`, `show`.
